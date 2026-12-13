@@ -1,0 +1,33 @@
+title: "Наказ № "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Приймальня громадян Мінвайбвету. Звернення щодо наказу.**
+
+        Відділ новин дякує за ваш інтерес до наказів. Заповнення бланка займає менше часу, ніж черга в ЦНАП. Писати можна будь-якою мовою.
+  - type: input
+    id: nakaz
+    attributes:
+      label: Номер наказу
+      description: Стоїть у заголовку звернення, якщо ви прийшли з «Новинарні». Реєстр наказів — у файлі REIESTR.md.
+      placeholder: "006"
+  - type: dropdown
+    id: vyd
+    attributes:
+      label: Вид звернення
+      options:
+        - Зауваження чи доповнення
+        - Заперечення
+        - Помилка в тексті або джерелі
+        - Помилка в перекладі
+        - Подяка відомству
+    validations:
+      required: true
+  - type: textarea
+    id: zmist
+    attributes:
+      label: Зміст звернення
+      description: Для помилки в перекладі вкажіть мову і абзац.
+    validations:
+      required: true

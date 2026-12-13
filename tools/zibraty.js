@@ -11,6 +11,9 @@ const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const LANGS = ["en", "nl", "pl", "de", "ru", "ar", "zh"];        // мова оригіналу — українська, файл uk.md
 const REPO = "rxvkbr/novynarnia";
+const PRYIMALNIA = `https://github.com/${REPO}/discussions`;   // Приймальня громадян: GitHub Discussions цього репозиторію
+// посилання «обговорити наказ»: нове звернення в рубриці general із заголовком «Наказ № NNN: …»
+const obhovoryty = (n) => `${PRYIMALNIA}/new?category=general&title=${encodeURIComponent(`Наказ № ${n.meta.номер}: ${n.title}`)}`;
 const POLIA = ["номер", "дата", "дата_показу", "рубрики", "мітка", "хвилин"];   // обов'язкові реквізити наказу
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -78,7 +81,7 @@ function check(nakazy, sl) {
       if (!t) { warns.push(`${n.file}: немає перекладу ${L}.md (сторінка покаже український текст)`); continue; }
       if (t.paras.length !== need) errs.push(`nakazy/${n.dir}/${L}.md: ${t.paras.length} абзаців, а в оригіналі ${need}`);
     }
-    for (const s of [n.meta.мітка, n.meta.дата_показу, n.meta.посилання].filter(Boolean))
+    for (const s of [n.meta.мітка, n.meta.дата_показу, n.meta.посилання, "Обговорити в Приймальні →"].filter(Boolean))
       for (const L of LANGS) if (!(s in sl[L])) warns.push(`slovnyk/${L}.json: немає перекладу «${s}» (з ${n.file})`);
   });
   return { errs, warns };
@@ -98,6 +101,7 @@ function card(n) {
   }
   if (open) h += "</details>";
   if (dod) h += `<a class="go" href="${dod}">${esc(m.посилання)}</a>`;
+  h += `<a class="obg" href="${escAttr(obhovoryty(n))}" target="_blank" rel="noopener">Обговорити в Приймальні →</a>`;
   return h + "</article>";
 }
 function dictionary(nakazy, sl) {
@@ -126,7 +130,11 @@ function vydaty(dir, nakazy, sl) {
   fs.writeFileSync(path.join(dir, "novynarnia.html"), afterDoctype(page, stamp("Сторінка «Новинарня».")));
   const files = ["novynarnia.html"];
   for (const n of nakazy) if (n.meta.додаток) {
-    const src = read("dodatky", n.meta.додаток);
+    let src = read("dodatky", n.meta.додаток);
+    // у додатку посилання на Приймальню дописується в кінцевий блок колонки (div class="end")
+    const i = src.lastIndexOf("</div>\n</article>");
+    if (i < 0) throw new Error(`dodatky/${n.meta.додаток}: немає кінцевого блоку <div class="end">…</div> перед </article>`);
+    src = src.slice(0, i) + `<br><a href="${escAttr(obhovoryty(n))}" target="_blank" rel="noopener">Обговорити наказ № ${n.meta.номер} у Приймальні громадян →</a>` + src.slice(i);
     fs.writeFileSync(path.join(dir, n.meta.додаток), afterDoctype(src, stamp(`Додаток до наказу № ${n.meta.номер}.`)));
     files.push(n.meta.додаток);
   }
