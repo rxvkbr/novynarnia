@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<script src="vendor/huchnist.js"></script><script src="vendor/taptic.js"></script><script src="vendor/legion.js" defer></script>
+<script src="vendor/hvylyna.js"></script>
+<script src="vendor/vkladky.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Провина й відповідальність · Колонка · Вайбкет FM</title>
+<meta name="description" content="Колонка Вайбкет FM: чому «це тільки уряд» не працює, і «вони всі такі» теж. Арендт про персональну провину й колективну відповідальність.">
+<meta property="og:title" content="Провина й відповідальність, або Чому «це тільки уряд» не працює">
+<meta property="og:description" content="Колонка Вайбкет FM. Арендт, частина третя. Лонгрід на 8 хвилин.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://minvaibvet.pp.ua/kolonka-vidpovidalnist">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--bg:#1a100b;--panel:#2b1a11;--edge:#4a2f1f;--ivory:#f2e3bd;--dim:#b9a47f;--amber:#f0a93a;--coral:#ff5d47;--mint:#58c9b9;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ivory);font:19px/1.75 "PT Serif",Georgia,serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:3px 3px}
+.progress{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--amber),var(--coral));z-index:10}
+.back{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(var(--bg) 70%,#1a100b00)}
+.back a,.back span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--edge);background:var(--panel);border-radius:999px;padding:8px 15px;color:var(--ivory);text-decoration:none;font:13px "PT Mono",ui-monospace,Menlo,monospace}
+.back span{color:var(--dim)}
+article{max-width:680px;margin:0 auto;padding:24px 20px calc(80px + env(safe-area-inset-bottom))}
+.kicker{font:12px "PT Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+h1{font:400 clamp(32px,7vw,50px)/1.08 "Yeseva One",Georgia,serif;margin:14px 0 18px;text-wrap:balance}
+.lead{font-size:22px;line-height:1.55;color:#fff3d6;font-style:italic;margin:0 0 22px}
+.byline{display:flex;flex-wrap:wrap;gap:6px 16px;font:12.5px "PT Mono",monospace;color:var(--dim);letter-spacing:.04em;padding:14px 0;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);margin-bottom:34px}
+h2{font:400 26px/1.2 "Yeseva One",Georgia,serif;color:var(--amber);margin:52px 0 14px}
+h2 small{display:block;font:12px "PT Mono",monospace;letter-spacing:.16em;color:var(--dim);margin-bottom:6px}
+p{margin:0 0 1.1em}
+.drop::first-letter{float:left;font:400 4.1em/.85 "Yeseva One",Georgia,serif;color:var(--coral);padding:.06em .1em 0 0}
+blockquote{margin:30px 0;padding:6px 0 6px 22px;border-left:3px solid var(--coral);font-size:22px;line-height:1.5;color:#fff3d6;font-style:italic}
+.aside{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:20px 22px;margin:30px 0;font-size:17px;line-height:1.6}
+.aside b{color:var(--amber)}
+ol.rules{counter-reset:r;list-style:none;padding:0;margin:20px 0 26px}
+ol.rules li{counter-increment:r;position:relative;padding:0 0 14px 52px}
+ol.rules li::before{content:counter(r);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--amber);color:#1a100b;font:700 17px "PT Mono",monospace}
+.sep{text-align:center;color:var(--dim);letter-spacing:.8em;margin:40px 0}
+.end{margin-top:46px;padding-top:20px;border-top:1px solid var(--edge);font:13px/1.6 "PT Mono",monospace;color:var(--dim)}
+.end a{color:var(--amber)}
+a{color:var(--amber)}
+::selection{background:var(--coral);color:#1a100b}
+@media (max-width:560px){body{font-size:18px}.lead{font-size:20px}blockquote{font-size:20px}}
+</style>
+<script src="vendor/dosiah.js" defer></script>
+</head>
+<body>
+<div class="progress" id="pr"></div>
+<div class="back"><a href="index.html#gazeta" id="back">← до газети</a><span id="left">8 хв</span></div>
+<article>
+  <div class="kicker">Колонка · Вайб і велике село · Арендт, частина третя</div>
+  <h1>Провина й відповідальність, або Чому «це тільки уряд» не працює, і «вони всі такі» теж</h1>
+  <p class="lead">Цього разу Арендт на нашому боці. Про втому від «а як же простий росіянин», про два слова, які постійно плутають, і про довідку, яку не можна оформити на іншу особу.</p>
+  <div class="byline"><span>Мінвайбвет · відділ складних думок</span><span>листопад 2026</span><span>≈8 хвилин · кава 3в1 додається</span></div>
+
+  <p class="drop">Зранку в стрічці один твіт: людина пише українською, що її дістала постійна закоханість у Росію, а далі переходить на англійську й великими літерами пояснює західним читачам очевидне. Там ідеться про геноцид, і це не «тільки уряд», бо більшість людей там це підтримує. Під твітом хтось додає: усі, хто живе поруч із Росією, роками розповідають світові про її злочини, і ніхто не слухає.</p>
+  <p>Знайома втома. Кожен, хто пояснював іноземцям цю війну, знає момент, коли співрозмовник м'яко перебиває: «Але ж прості люди не винні». Ніби ми тут займаємося звинуваченням простих людей, а не рахуємо руйнування. У попередніх двох колонках ми сперечалися з Ганною Арендт про владу. Цього разу вона прийде нам на допомогу, бо саме вона розібрала цю плутанину вісімдесят років тому, на німецькому матеріалі.</p>
+
+  <h2><small>Розділ 1</small>Коли «ми всі винні» означає «ніхто не винен»</h2>
+  <p>Після Другої світової війни в Німеччині стало модно каятися колективно. Люди, які особисто нічого не робили, охоче казали: «Ми всі винні». А ті, хто справді вбивав, підписував накази й ставив печатки, мовчали й не відчували жодних докорів сумління.</p>
+  <p>Арендт назвала це квінтесенцією моральної плутанини. Колективна провина, казала вона, позбавлена сенсу і служить зручною побілкою для справжніх винних: коли винні всі, жодного конкретного винного не знайти.</p>
+  <blockquote>Коли провину розмазують на весь народ, найбільше від цього виграє той, хто натискав кнопку.</blockquote>
+
+  <h2><small>Розділ 2</small>Два слова, які постійно плутають</h2>
+  <p>У есеї «Колективна відповідальність», який Арендт виголосила в 1968 році, вона проводить межу, на якій тримається вся ця розмова.</p>
+  <ol class="rules">
+    <li><b>Провина завжди персональна.</b> Вона вказує на конкретну людину й конкретний вчинок, а не на наміри чи належність. Не буває провини «за когось».</li>
+    <li><b>Відповідальність може бути колективною.</b> Це відповідальність за те, чого ти сам не робив, але що зроблено від імені спільноти, до якої ти належиш. Арендт називає це ціною, яку ми платимо за те, що живемо не самі, а серед інших.</li>
+  </ol>
+  <p>Тобто «я особисто нікого не вбивав» може бути правдою щодо провини. Але це нічого не каже про відповідальність. Громадянин держави, яка бомбить сусідів, відповідає за її дії просто тому, що він її громадянин. Навіть якщо був проти. Навіть якщо мовчав. Особливо якщо мовчав.</p>
+
+  <h2><small>Розділ 3</small>Чому «це тільки уряд» не працює</h2>
+  <p>«Це тільки уряд» — спроба оформити відповідальність на іншу особу. Арендт таке не приймає: від політичної відповідальності не можна відписатися заявою.</p>
+  <p>До того ж «тільки уряд» погано узгоджується з цифрами. Останній великий незалежний соціолог у Росії, «Левада-центр», роками фіксує стабільну підтримку дій російської армії в Україні. У січні 2026 року її висловили 76% опитаних, у лютому 72%. Тоді ж більшість, близько двох третин, казала, що хоче мирних переговорів, а 57% вважали виправданими удари по українській енергетиці. Тобто люди водночас підтримують армію, хочуть, щоб усе якось скінчилося, і схвалюють, що в наших містах немає світла.</p>
+  <p>Так, опитування в країні, де «Левада-центр» має статус «іноземного агента», мають похибку страху. Але ця похибка працює в обидва боки, і вона сама по собі діагноз: суспільство, де чесна відповідь соціологу небезпечна, теж несе відповідальність за те, що до цього дійшло.</p>
+
+  <h2><small>Розділ 4</small>Чому «вони всі такі» теж не працює</h2>
+  <p>А тепер незручна частина. Тези «вони всі такі» чи «нормальні давно поїхали» звучать як справедливість, але працюють як та сама німецька побілка, тільки навиворіт. Коли винні всі сто сорок мільйонів, тоді конкретний пілот, конкретний офіцер, конкретний оператор, який запускав ракету по енергоблоку, розчиняються в натовпі. Їм дуже зручно бути «всіма».</p>
+  <p>Провина має імена. Вона потрібна для трибуналів, для списків, для документування кожного удару. Колективна відповідальність потрібна для санкцій, репарацій і для того, щоб жоден «простий росіянин» не міг сказати, що його це не стосується. Це два різні інструменти, і плутати їх — означає програвати в обох.</p>
+
+  <h2><small>Розділ 5</small>Що з цього нам</h2>
+  <p>Перше. Втома від «а як же простий росіянин» законна. Ми не зобов'язані щоразу пояснювати людям на безпечній відстані, чому жертви не мусять співчувати тим, хто їх підтримує. Це той самий градієнт, про який ми писали в колонці-відповіді: той, хто знає війну з новин, пояснює її тому, хто знає її з підвалу.</p>
+  <p>Друге. Відповідь Арендт допомагає говорити точніше, а отже сильніше. Не «всі росіяни винні», а «росіяни відповідають за свою державу, а винні мають імена». Таку формулу складніше відбити західним «але ж прості люди», бо вона їх уже враховує.</p>
+  <p>Третє. Відповідальність не закривається вибаченням у твіттері чи переїздом у Тбілісі. Вона закривається тим, що робиш далі: чи кажеш правду, чи допомагаєш, чи хоча б не виправдовуєш. Арендт вимагала саме цього від своїх співвітчизників. Не каяття напоказ, а дії.</p>
+  <p class="sep">✦ ✦ ✦</p>
+  <p>Вікно №4 з цього приводу офіційно повідомляє: довідка про те, що ви «просто громадянин», не видається. Відповідальність на іншу особу не оформлюється, навіть за довіреністю, навіть із копією паспорта.</p>
+
+  <div class="end">Колонка Вайбкет FM · Мінвайбвет вигаданий, а Арендт справжня, і цього разу вона на нашому боці.<br>Читати далі: «Колективна відповідальність» (1968), «Особиста відповідальність за диктатури» (1964), «Організована провина й загальна відповідальність» (1945).<br>Попередні колонки: <a href="kolonka-arendt.html">«Порада з безпечної відстані»</a> · <a href="kolonka-vidaty.html">«Відати чи діяти разом»</a><br><a href="index.html">← на головну Вайбкет FM</a></div>
+</article>
+<script>
+(function(){
+  var pr=document.getElementById("pr"),left=document.getElementById("left"),art=document.querySelector("article"),total=8;
+  function upd(){var h=art.offsetHeight-innerHeight,y=Math.max(0,Math.min(1,scrollY/Math.max(1,h)));pr.style.width=(y*100)+"%";
+    var m=Math.ceil(total*(1-y));left.textContent=y>.98?"дочитано ✓":m+" хв";}
+  addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+})();
+</script>
+</body>
+</html>

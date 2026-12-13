@@ -1,0 +1,21 @@
+name: Перевірка наказів
+
+# Кожен PR і кожне злиття: канцелярія перевіряє номери, реквізити, переклади й реєстр і пробно збирає видання.
+on:
+  pull_request:
+  push:
+    branches: [didzhytal-vlada]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  perevirka:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/zibraty.js --perevirka

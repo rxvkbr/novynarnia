@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<script src="vendor/huchnist.js"></script><script src="vendor/taptic.js"></script><script src="vendor/legion.js" defer></script>
+<script src="vendor/hvylyna.js"></script>
+<script src="vendor/vkladky.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Новинарня · Вайбкет FM</title>
+<meta name="description" content="Новинарня, або Відділ новин МінВайбВету: довгі тексти й колонки Вайбкет FM в одному місці.">
+<meta property="og:title" content="Новинарня, або Відділ новин МінВайбВету">
+<meta property="og:description" content="Довгі тексти редакції в одному місці: колонки й статті з джерелами.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://minvaibvet.pp.ua/novynarnia">
+<link rel="stylesheet" href="fonts.css">
+<script>try{if(localStorage.getItem("novynarnia-tema")==="yanhol")document.documentElement.setAttribute("data-tema","yanhol")}catch(e){}</script>
+<style>
+/* two themes: «Рожевий окоп» (default, dark pink with dopamine accents) and «Жовто-блакитний янгол з неба» (light sky, blue text, yellow light) */
+:root{--bg:#1d0a17;--panel:#2d0f25;--edge:#5c2150;--ivory:#ffe8f4;--dim:#e9add0;--amber:#ff6ec7;--coral:#c8ff3e;--mint:#58c9b9;--glow:#5a1446;--sub:#fff0f8;--chip:#3a1430;--on:#ff6ec7;--on-fg:#1d0a17;--sel:#c8ff3e;--sel-fg:#1d0a17;color-scheme:dark}
+html[data-tema="yanhol"]{--bg:#e6f1ff;--panel:#ffffff;--edge:#a9c9ee;--ivory:#0b2a55;--dim:#36577f;--amber:#0057b7;--coral:#f5c400;--mint:#0057b7;--glow:#fff1a8;--sub:#123e78;--chip:#ffffff;--on:#0057b7;--on-fg:#ffe14d;--sel:#ffd500;--sel-fg:#0b2a55;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(ellipse 90% 40% at 50% 0,var(--glow) 0,transparent 70%),var(--bg);color:var(--ivory);font:18px/1.65 "PT Serif",Georgia,serif}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(var(--bg) 70%,transparent)}
+.top a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--edge);background:var(--panel);border-radius:999px;padding:8px 15px;color:var(--ivory);text-decoration:none;font:13px "PT Mono",ui-monospace,Menlo,monospace}
+main{max-width:720px;margin:0 auto;padding:18px 18px calc(80px + env(safe-area-inset-bottom))}
+.kicker{font:12px "PT Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+h1{font:400 clamp(38px,9vw,60px)/1.02 "Yeseva One",Georgia,serif;margin:10px 0 4px}
+.sub{font:italic 21px/1.4 "PT Serif",Georgia,serif;color:var(--sub);margin:0 0 14px}
+.lead{color:var(--dim);margin:0 0 26px;font-size:16.5px;max-width:34em}
+.nw{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:18px 20px 16px;margin:0 0 16px}
+.nw-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font:12px "PT Mono",ui-monospace,monospace;color:var(--dim);letter-spacing:.04em;margin:0 0 6px}
+.nw-meta .tag{color:var(--amber);text-transform:uppercase;letter-spacing:.12em}
+.nw h2{font:400 clamp(22px,5vw,28px)/1.2 "Yeseva One",Georgia,serif;margin:4px 0 10px;text-wrap:balance}
+.nw h2 a{color:inherit;text-decoration:none}
+.nw p{margin:0 0 .9em}
+.nw .go{display:inline-block;font:12.5px "PT Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ivory);text-decoration:none;border-bottom:2px solid var(--coral);padding-bottom:1px}
+#telegram-vokzal{border-color:var(--amber)}
+details summary{cursor:pointer;list-style:none;display:inline-block;font:12.5px "PT Mono",monospace;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid var(--coral);padding-bottom:1px;margin:0 0 12px}
+details summary::-webkit-details-marker{display:none}
+details[open] summary{display:none}
+.src{font:12px/1.6 "PT Mono",monospace;color:var(--dim);border-top:1px solid var(--edge);padding-top:12px;margin-top:6px}
+a{color:var(--amber)}
+::selection{background:var(--sel);color:var(--sel-fg)}
+html[lang="zh"] h1,html[lang="ar"] h1,html[lang="zh"] .nw h2,html[lang="ar"] .nw h2{font-family:inherit;font-weight:900}
+.tema,.rubryky{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;font:13px "PT Mono",ui-monospace,Menlo,monospace}
+.tema-l{color:var(--dim);letter-spacing:.06em}
+.tema button,.rubryky button{font:inherit;color:var(--ivory);background:var(--chip);border:1px solid var(--edge);border-radius:999px;padding:7px 13px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tema button[aria-pressed="true"],.rubryky button[aria-pressed="true"]{background:var(--on);color:var(--on-fg);border-color:var(--on)}
+.tema button:focus-visible,.rubryky button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.rubryky{margin-bottom:22px}
+.nw[hidden]{display:none}
+</style>
+<script src="vendor/dosiah.js" defer></script>
+</head>
+<body>
+<div class="top"><a href="index.html#more" id="back">← назад</a></div>
+<main>
+  <div class="kicker">Вайбкет FM</div>
+  <h1>Новинарня</h1>
+  <p class="sub">Відділ новин МінВайбВету</p>
+  <p class="lead">Довгі тексти редакції в одному місці: колонки й статті з джерелами. Нові зверху.</p>
+  <div class="tema" role="group" aria-label="Тема сторінки"><span class="tema-l">Тема:</span><button type="button" data-tema="okop" aria-pressed="true"><span aria-hidden="true">🩷 </span>Рожевий окоп</button><button type="button" data-tema="yanhol" aria-pressed="false"><span aria-hidden="true">💛💙 </span>Жовто-блакитний янгол з неба</button></div>
+  <nav class="rubryky" aria-label="Рубрики"><button type="button" data-r="" aria-pressed="true">Усі</button><button type="button" data-r="suspilstvo" aria-pressed="false">Суспільство</button><button type="button" data-r="kultura" aria-pressed="false">Культура</button><button type="button" data-r="tekhnolohii" aria-pressed="false">Технології й ШІ</button><button type="button" data-r="osvita" aria-pressed="false">Освіта</button><button type="button" data-r="rozsliduvannia" aria-pressed="false">Розслідування</button><button type="button" data-r="kolonky" aria-pressed="false">Колонки</button><button type="button" data-r="onovlennia" aria-pressed="false">Оновлення Вайбкету</button></nav>
+  <!--НАКАЗИ-->
+</main>
+<script>
+/* theme: «Рожевий окоп» by default, «Жовто-блакитний янгол з неба» on request; the choice is kept on this device */
+(function(){var root=document.documentElement,bs=document.querySelectorAll(".tema button");
+  function set(t,keep){if(t==="yanhol")root.setAttribute("data-tema","yanhol");else root.removeAttribute("data-tema");
+    [].forEach.call(bs,function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-tema")===(t==="yanhol"?"yanhol":"okop")));});
+    if(keep)try{localStorage.setItem("novynarnia-tema",t)}catch(e){}}
+  set(root.getAttribute("data-tema")==="yanhol"?"yanhol":"okop");
+  [].forEach.call(bs,function(b){b.addEventListener("click",function(){set(b.getAttribute("data-tema"),true);});});
+})();
+/* sections: a card carries data-rubryky="kolonky suspilstvo"; a section with no cards yet keeps its button hidden; #r=kolonky opens a section */
+(function(){var nav=document.querySelector(".rubryky"),cards=document.querySelectorAll("main .nw"),bs=nav.querySelectorAll("button");
+  function has(c,r){return !r||(" "+(c.getAttribute("data-rubryky")||"")+" ").indexOf(" "+r+" ")>=0;}
+  [].forEach.call(bs,function(b){var r=b.getAttribute("data-r");if(r&&![].some.call(cards,function(c){return has(c,r);}))b.hidden=true;});
+  function show(r,push){[].forEach.call(bs,function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-r")===r));});
+    [].forEach.call(cards,function(c){c.hidden=!has(c,r);});
+    if(push)try{history.replaceState(null,"",r?"#r="+r:location.pathname+location.search)}catch(e){}}
+  var m=/^#r=([a-z]+)$/.exec(location.hash),r0=m?m[1]:"";
+  if(r0&&!nav.querySelector('button[data-r="'+r0+'"]:not([hidden])'))r0="";
+  show(r0);
+  [].forEach.call(bs,function(b){b.addEventListener("click",function(){show(b.getAttribute("data-r"),true);});});
+})();
+/* back: to where the reader came from (the shelf in the paper or «Ще»), otherwise to «Ще» */
+document.getElementById("back").addEventListener("click",function(ev){
+  try{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){ev.preventDefault();history.back();}}catch(e){}
+});
+</script>
+<!-- vavylon: the page's dictionary (Ukrainian string → seven languages) and the script that applies it -->
+<script type="application/json" id="i18n"><!--СЛОВНИК--></script>
+<script src="vendor/vavylon.js"></script>
+<script src="langbtn.js"></script>
+<!-- /vavylon -->
+</body>
+</html>
