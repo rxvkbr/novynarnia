@@ -1,0 +1,38 @@
+title: "Пропозиція теми: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Приймальня громадян Мінвайбвету. Пропозиція теми для наказу.**
+
+        Найкращі накази Відділ видає тоді, коли громадяни підказують, про що мовчать інші. Пропозиція не зобов'язує вас писати текст: досить ідеї й одного джерела.
+  - type: input
+    id: tema
+    attributes:
+      label: Тема
+      placeholder: Про що варто написати колонку чи статтю
+    validations:
+      required: true
+  - type: dropdown
+    id: rubryka
+    attributes:
+      label: Рубрика
+      options:
+        - Суспільство
+        - Культура
+        - Технології й ШІ
+        - Освіта
+        - Розслідування
+        - Колонки
+        - Не знаю, хай вирішить відомство
+  - type: textarea
+    id: chomu
+    attributes:
+      label: Чому це важливо зараз
+    validations:
+      required: true
+  - type: textarea
+    id: dzherela
+    attributes:
+      label: Джерела
+      description: Посилання, з яких Відділ може почати перевірку фактів.

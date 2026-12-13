@@ -29,6 +29,10 @@ main{max-width:720px;margin:0 auto;padding:18px 18px calc(80px + env(safe-area-i
 h1{font:400 clamp(38px,9vw,60px)/1.02 "Yeseva One",Georgia,serif;margin:10px 0 4px}
 .sub{font:italic 21px/1.4 "PT Serif",Georgia,serif;color:var(--sub);margin:0 0 14px}
 .lead{color:var(--dim);margin:0 0 26px;font-size:16.5px;max-width:34em}
+.pryim{margin:-12px 0 26px;font:12.5px/1.6 "PT Mono",monospace;letter-spacing:.03em;max-width:40em}
+.pryim a{color:var(--ivory);text-decoration:none;border-bottom:1px dashed var(--coral)}
+.nw .obg{display:inline-block;margin-top:10px;font:11.5px "PT Mono",monospace;letter-spacing:.06em;color:var(--dim);text-decoration:none;border-bottom:1px dashed var(--edge)}
+.nw .go+.obg{margin-left:16px}
 .nw{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:18px 20px 16px;margin:0 0 16px}
 .nw-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font:12px "PT Mono",ui-monospace,monospace;color:var(--dim);letter-spacing:.04em;margin:0 0 6px}
 .nw-meta .tag{color:var(--amber);text-transform:uppercase;letter-spacing:.12em}
@@ -61,6 +65,7 @@ html[lang="zh"] h1,html[lang="ar"] h1,html[lang="zh"] .nw h2,html[lang="ar"] .nw
   <h1>Новинарня</h1>
   <p class="sub">Відділ новин МінВайбВету</p>
   <p class="lead">Довгі тексти редакції в одному місці: колонки й статті з джерелами. Нові зверху.</p>
+  <p class="pryim"><a href="https://github.com/rxvkbr/novynarnia/discussions" target="_blank" rel="noopener">Приймальня громадян Мінвайбвету: запропонуйте тему, заперечте наказ або виправте помилку →</a></p>
   <div class="tema" role="group" aria-label="Тема сторінки"><span class="tema-l">Тема:</span><button type="button" data-tema="okop" aria-pressed="true"><span aria-hidden="true">🩷 </span>Рожевий окоп</button><button type="button" data-tema="yanhol" aria-pressed="false"><span aria-hidden="true">💛💙 </span>Жовто-блакитний янгол з неба</button></div>
   <nav class="rubryky" aria-label="Рубрики"><button type="button" data-r="" aria-pressed="true">Усі</button><button type="button" data-r="suspilstvo" aria-pressed="false">Суспільство</button><button type="button" data-r="kultura" aria-pressed="false">Культура</button><button type="button" data-r="tekhnolohii" aria-pressed="false">Технології й ШІ</button><button type="button" data-r="osvita" aria-pressed="false">Освіта</button><button type="button" data-r="rozsliduvannia" aria-pressed="false">Розслідування</button><button type="button" data-r="kolonky" aria-pressed="false">Колонки</button><button type="button" data-r="onovlennia" aria-pressed="false">Оновлення Вайбкету</button></nav>
   <!--НАКАЗИ-->
