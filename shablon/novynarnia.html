@@ -16,15 +16,15 @@
 <link rel="stylesheet" href="fonts.css">
 <script>try{if(localStorage.getItem("novynarnia-tema")==="yanhol")document.documentElement.setAttribute("data-tema","yanhol")}catch(e){}</script>
 <style>
-/* two themes: «Рожевий окоп» (default, dark pink with dopamine accents) and «Жовто-блакитний янгол з неба» (light sky, blue text, yellow light) */
-:root{--bg:#1d0a17;--panel:#2d0f25;--edge:#5c2150;--ivory:#ffe8f4;--dim:#e9add0;--amber:#ff6ec7;--coral:#c8ff3e;--mint:#58c9b9;--glow:#5a1446;--sub:#fff0f8;--chip:#3a1430;--on:#ff6ec7;--on-fg:#1d0a17;--sel:#c8ff3e;--sel-fg:#1d0a17;color-scheme:dark}
+/* two themes: «Рожевий окоп» (default: heavy grey-black, neon pink, plus the owner's «hidden green»; the green #3a9d72 is a placeholder until the exact hex from his site) and «Жовто-блакитний янгол з неба» (light sky, blue text, yellow light) */
+:root{--bg:#0c0b0d;--panel:#161317;--edge:#3d1832;--ivory:#f4eef2;--dim:#bfaeb9;--amber:#ff2e9a;--coral:#3a9d72;--mint:#3a9d72;--glow:#2a0a1e;--sub:#fbf5f8;--chip:#1d181c;--on:#ff2e9a;--on-fg:#0c0b0d;--sel:#3a9d72;--sel-fg:#0c0b0d;color-scheme:dark}
 html[data-tema="yanhol"]{--bg:#e6f1ff;--panel:#ffffff;--edge:#a9c9ee;--ivory:#0b2a55;--dim:#36577f;--amber:#0057b7;--coral:#f5c400;--mint:#0057b7;--glow:#fff1a8;--sub:#123e78;--chip:#ffffff;--on:#0057b7;--on-fg:#ffe14d;--sel:#ffd500;--sel-fg:#0b2a55;color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(ellipse 90% 40% at 50% 0,var(--glow) 0,transparent 70%),var(--bg);color:var(--ivory);font:18px/1.65 "PT Serif",Georgia,serif}
 .top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(var(--bg) 70%,transparent)}
 .top a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--edge);background:var(--panel);border-radius:999px;padding:8px 15px;color:var(--ivory);text-decoration:none;font:13px "PT Mono",ui-monospace,Menlo,monospace}
-main{max-width:720px;margin:0 auto;padding:18px 18px calc(80px + env(safe-area-inset-bottom))}
+main{max-width:720px;margin:0 auto;padding:18px 18px calc(24px + env(safe-area-inset-bottom))}
 .kicker{font:12px "PT Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
 h1{font:400 clamp(38px,9vw,60px)/1.02 "Yeseva One",Georgia,serif;margin:10px 0 4px}
 .sub{font:italic 21px/1.4 "PT Serif",Georgia,serif;color:var(--sub);margin:0 0 14px}
