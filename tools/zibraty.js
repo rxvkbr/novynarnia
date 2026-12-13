@@ -85,17 +85,24 @@ function checkHazeta(hz) {
     if (!BLOKY[h.pasport.блок]) errs.push(`${h.file}: блок має бути ${Object.keys(BLOKY).join(" або ")}`);
     if (!/^<article[\s>][\s\S]*<\/article>$/.test(h.html) || (h.html.match(/<article[\s>]/g) || []).length !== 1) errs.push(`${h.file}/stattia.html: має містити рівно одну статтю <article>…</article>`);
     if (!h.title) errs.push(`${h.file}/stattia.html: немає заголовка <h3>`);
+    for (const f of ["попередні_редакції", "вилучені_рядки"]) {
+      const v = h.pasport[f];
+      if (v !== undefined && (!Array.isArray(v) || !v.every((x) => /^[0-9a-f]{64}$/.test(x)))) errs.push(`${h.file}/pasport.json: «${f}» — список відбитків SHA-256`);
+    }
     for (const L of LANGS) if (!h.pereklad[L]) warns.push(`${h.file}/pereklad.json: немає мови ${L}`);
   });
   return { errs, warns };
 }
 const norm = (s) => s.replace(/\s+/g, " ").trim();
+// Відбиток тексту (SHA-256 від тексту зі зведеними пробілами). Попередні редакції й вилучені рядки зберігаються
+// в pasport.json лише відбитками: так канцелярія впізнає старий текст у застосунку, а сам він тут не лишається.
+const vidbytok = (s) => require("crypto").createHash("sha256").update(norm(s), "utf8").digest("hex");
 const articles = (s) => s.match(/<article[\s>][\s\S]*?<\/article>/g) || [];
 // Запобіжник: якщо в застосунку з'явився текст, якого немає тут (його додали або виправили просто в minvaibvet),
 // видання зупиняється, щоб не стерти його. Такий текст спершу треба перенести сюди.
-function guard(where, current, fresh, label) {
+function guard(where, current, fresh, label, known = new Set()) {
   const have = new Set(fresh.map(norm));
-  const lost = current.filter((a) => !have.has(norm(a)));
+  const lost = current.filter((a) => !have.has(norm(a)) && !known.has(vidbytok(a)));
   if (lost.length) {
     const names = lost.map((a) => "«" + label(a) + "»").join(", ");
     throw new Error(`${where}: є тексти, яких немає в ${REPO}: ${names}. Перенесіть їх у репозиторій Відділу новин, і наступне видання їх збереже (або запустіть з --syloiu, щоб стерти).`);
@@ -110,7 +117,8 @@ function vydatyHazeta(file, hz, force) {
     if (!m) throw new Error(`index.html: немає місця <!--${mark}--> … <!--/${mark}-->`);
     const ind = m[4];
     const fresh = hz.filter((h) => h.pasport.блок === blok).reverse().map((h) => h.html);
-    if (!force) guard(`index.html, ${mark}`, articles(m[2]), fresh, h2text);
+    const known = new Set(hz.flatMap((h) => h.pasport["попередні_редакції"] || []));
+    if (!force) guard(`index.html, ${mark}`, articles(m[2]), fresh, h2text, known);
     const body = fresh.map((a) => "\n" + ind + a).join("");
     if (body !== m[2]) { page = page.replace(re, (all, a, b, c) => a + body + c); changed = true; }
   }
@@ -119,6 +127,9 @@ function vydatyHazeta(file, hz, force) {
   if (i < 0) throw new Error("index.html: немає словника i18n");
   const raw = page.slice(i + open.length, j), d = JSON.parse(raw);
   let added = 0;
+  // рядки попередніх редакцій прибрати зі словника, щоб старий текст не лишався й там
+  const gone = new Set(hz.flatMap((h) => h.pasport["вилучені_рядки"] || []));
+  if (gone.size) for (const L of Object.keys(d)) for (const k of Object.keys(d[L])) if (gone.has(vidbytok(k))) { delete d[L][k]; added++; }
   for (const h of hz) for (const L of Object.keys(h.pereklad)) {
     d[L] = d[L] || {};
     for (const [k, v] of Object.entries(h.pereklad[L])) if (!(k in d[L])) { d[L][k] = v; added++; }
