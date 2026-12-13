@@ -1,0 +1,3 @@
+# Gęsi znów zablokowały ruch: MinVibeCat dziękuje każdej z nich za służbę ekologiczną
+
+Dziś wieczorem na jednej z europejskich ulic doszło do kolejnego incydentu: kolumna gęsi wyszła na jezdnię i zatrzymała ruch. Żadnej paniki, tylko równy szyk, pomarańczowe łapy i pełna pewność, że droga należy do nich. Inspektor resortu, który co rano wita się z „prawie” każdym gąsiorem, potwierdził: gęsi to też ludzie, tylko mówią po gęsiemu. MinVibeCat uznaje wieczorny marsz za patrol na służbie ekoaktywistów, bo tam, gdzie przeszła gęsia kolumna, żaden samochód nie przekroczy prędkości. Resort dziękuje każdej gęsi i każdemu gąsiorowi za służbę ekologiczną i radzi kierowcom zwolnić i się przywitać 🫡🪿

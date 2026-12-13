@@ -1,0 +1,3 @@
+# Geese have blocked traffic again: MinVibeCat thanks each of them for their ecological service
+
+This evening another incident took place on a European street: a column of geese walked out onto the roadway and stopped the traffic. No panic, just a straight line, orange feet and complete certainty that the road belongs to them. A ministry inspector, who greets “almost” every gander each morning, confirmed: geese are people too, they just speak Goose. MinVibeCat regards the evening march as a patrol in the service of eco-activists, because where a goose column has passed, no car will break the speed limit. The ministry thanks every goose and every gander for their ecological service and advises drivers to slow down and say hello 🫡🪿
