@@ -1,0 +1,3 @@
+# Ganzen blokkeren opnieuw het verkeer: MinVibeCat bedankt ieder van hen voor hun ecologische dienst
+
+Vanavond vond er op een Europese straat opnieuw een incident plaats: een colonne ganzen liep de rijbaan op en legde het verkeer stil. Geen paniek, alleen een strakke rij, oranje poten en de volle zekerheid dat de weg van hen is. Een inspecteur van het ministerie, die elke ochtend „bijna” elke gent begroet, bevestigde: ganzen zijn ook mensen, ze spreken alleen Gans. MinVibeCat beschouwt de avondmars als een patrouille in dienst van milieuactivisten, want waar een ganzencolonne is gepasseerd, rijdt geen enkele auto te hard. Het ministerie bedankt elke gans en elke gent voor hun ecologische dienst en raadt automobilisten aan af te remmen en gedag te zeggen 🫡🪿

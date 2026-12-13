@@ -87,7 +87,10 @@ function check(nakazy, sl) {
   return { errs, warns };
 }
 
-const inline = (s) => esc(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => `<a href="${u.replace(/"/g, "&quot;")}" target="_blank" rel="noopener">${t}</a>`);
+// Зовнішні посилання відкриваються в новому вікні, внутрішні (index.html#…) лишаються в застосунку.
+const inline = (s) => esc(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => `<a href="${u.replace(/"/g, "&quot;")}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`);
+// Вавилон перекладає текстові вузли, тож ключ словника для абзацу — його текст без розмітки посилань.
+const plain = (p) => p.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
 function card(n) {
   const m = n.meta, dod = m.додаток;
   const mov = m.мови_показ || (dod ? "текст українською" : "8 мов");
@@ -112,7 +115,7 @@ function dictionary(nakazy, sl) {
       const t = n.tr[L];
       if (!t) continue;
       d[L][n.title] = t.title;
-      translatable(n.paras).forEach((p, i) => { d[L][p] = t.paras[i]; });
+      translatable(n.paras).forEach((p, i) => { d[L][plain(p)] = plain(t.paras[i]); });
     }
     Object.assign(d[L], sl[L]);
   }

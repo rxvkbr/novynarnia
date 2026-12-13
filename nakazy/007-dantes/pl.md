@@ -1,0 +1,3 @@
+# Dantes był chłopak żwawy: MinVibeCat o roszadzie w show-biznesie
+
+Po sieci krąży memiczny schemat, który MinVibeCat przestudiował z linijką i ołówkiem. Były dwie pary, potem dwa rozwody, a teraz, jeśli wierzyć schematowi, partnerzy po prostu się zamienili, jak figury na szachownicy. Brukowce nazwałyby to skandalem, a resort widzi tu narodową klasykę: Kotlarewski już w 1798 roku ostrzegał, że „Eneasz był chłopak żwawy”, i dziwił się, że wszyscy są tak zdziwieni. Dwieście lat później fabuła jest ta sama, zmieniły się tylko imiona i platformy. MinVibeCat przypomina: cudza miłość to nie wiadomość, ale mem, w którym związki rozpisano jak tabelę ligową, osiągnął już poziom „Eneidy”. Dlatego radzimy czytać klasykę i zostawić ludzi w spokoju 🫂
