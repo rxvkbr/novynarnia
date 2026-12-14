@@ -16,9 +16,9 @@
 <link rel="stylesheet" href="fonts.css">
 <script>try{if(localStorage.getItem("novynarnia-tema")==="yanhol")document.documentElement.setAttribute("data-tema","yanhol")}catch(e){}</script>
 <style>
-/* two themes: «Рожевий окоп» (default: heavy grey-black, neon pink, plus the owner's «hidden green»; the green #3a9d72 is a placeholder until the exact hex from his site) and «Жовто-блакитний янгол з неба» (light sky, blue text, yellow light) */
-:root{--bg:#0c0b0d;--panel:#161317;--edge:#3d1832;--ivory:#f4eef2;--dim:#bfaeb9;--amber:#ff2e9a;--coral:#3a9d72;--mint:#3a9d72;--glow:#2a0a1e;--sub:#fbf5f8;--chip:#1d181c;--on:#ff2e9a;--on-fg:#0c0b0d;--sel:#3a9d72;--sel-fg:#0c0b0d;color-scheme:dark}
-html[data-tema="yanhol"]{--bg:#e6f1ff;--panel:#ffffff;--edge:#a9c9ee;--ivory:#0b2a55;--dim:#36577f;--amber:#0057b7;--coral:#f5c400;--mint:#0057b7;--glow:#fff1a8;--sub:#123e78;--chip:#ffffff;--on:#0057b7;--on-fg:#ffe14d;--sel:#ffd500;--sel-fg:#0b2a55;color-scheme:light}
+/* two themes: «Рожевий окоп» (default: heavy grey-black, neon pink, plus the owner's «hidden green» #12b981 and «secret pink» #cf82bc from the code of his first site, which shows on hover) and «Жовто-блакитний янгол з неба» (light sky, blue text, yellow light) */
+:root{--bg:#0c0b0d;--panel:#161317;--edge:#3d1832;--ivory:#f4eef2;--dim:#bfaeb9;--amber:#ff2e9a;--coral:#12b981;--mint:#12b981;--glow:#2a0a1e;--sub:#fbf5f8;--chip:#1d181c;--on:#ff2e9a;--on-fg:#0c0b0d;--sel:#12b981;--sel-fg:#0c0b0d;--secret:#cf82bc;color-scheme:dark}
+html[data-tema="yanhol"]{--bg:#e6f1ff;--panel:#ffffff;--edge:#a9c9ee;--ivory:#0b2a55;--dim:#36577f;--amber:#0057b7;--coral:#f5c400;--mint:#0057b7;--glow:#fff1a8;--sub:#123e78;--chip:#ffffff;--on:#0057b7;--on-fg:#ffe14d;--sel:#ffd500;--sel-fg:#0b2a55;--secret:#0057b7;color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(ellipse 90% 40% at 50% 0,var(--glow) 0,transparent 70%),var(--bg);color:var(--ivory);font:18px/1.65 "PT Serif",Georgia,serif}
@@ -47,6 +47,8 @@ details[open] summary{display:none}
 .src{font:12px/1.6 "PT Mono",monospace;color:var(--dim);border-top:1px solid var(--edge);padding-top:12px;margin-top:6px}
 a{color:var(--amber)}
 ::selection{background:var(--sel);color:var(--sel-fg)}
+.pryim a:hover,.pryim a:focus-visible,.nw .go:hover,.nw .go:focus-visible,details summary:hover,.akty-vsi:hover,.akty-vsi:focus-visible,.vsi a:hover,.vsi a:focus-visible{border-bottom-color:var(--secret)}
+.akt-meta a:hover,.akt-meta a:focus-visible{color:var(--secret)}
 html[lang="zh"] h1,html[lang="ar"] h1,html[lang="zh"] .nw h2,html[lang="ar"] .nw h2{font-family:inherit;font-weight:900}
 .tema,.rubryky{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;font:13px "PT Mono",ui-monospace,Menlo,monospace}
 .tema-l{color:var(--dim);letter-spacing:.06em}
