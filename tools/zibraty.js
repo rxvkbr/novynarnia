@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Канцелярія Відділу новин: збирає видання «Новинарні» з наказів.
+// Канцелярія Відділу новин: збирає видання «Новинарні» з офіційних наказів (visnyk/) і публікацій (publikatsii/).
 //   node tools/zibraty.js --vydaty <тека>   — записати novynarnia.html і додатки (kolonka-*.html) у теку, наприклад у корінь minvaibvet;
 //                                            якщо в теці є index.html з місцями для Газети, оновити й стрічку Газети в ньому
 //                                            і полицю «Лонгріди» (колонки, рубрика kolonky), якщо в ньому є місце <!--ЛОНГРІДИ-->
-//   node tools/zibraty.js --reiestr         — переписати REIESTR.md з наказів
-//   node tools/zibraty.js --perevirka       — перевірити накази, переклади й реєстр; вийти з помилкою, якщо щось не так
+//   node tools/zibraty.js --reiestr         — переписати REIESTR.md з наказів, публікацій і Газети
+//   node tools/zibraty.js --perevirka       — перевірити накази, публікації, переклади й реєстр; вийти з помилкою, якщо щось не так
 // Без залежностей: тільки Node 18+.
 "use strict";
 const fs = require("fs");
@@ -14,15 +14,17 @@ const ROOT = path.join(__dirname, "..");
 const LANGS = ["en", "nl", "pl", "de", "ru", "ar", "zh"];        // мова оригіналу — українська, файл uk.md
 const REPO = "rxvkbr/novynarnia";
 const PRYIMALNIA = `https://github.com/${REPO}/discussions`;   // Приймальня громадян: GitHub Discussions цього репозиторію
-// посилання «обговорити наказ»: нове звернення в рубриці general із заголовком «Наказ № NNN: …»
-const obhovoryty = (n) => `${PRYIMALNIA}/new?category=general&title=${encodeURIComponent(`Наказ № ${n.meta.номер}: ${n.title}`)}`;
-const POLIA = ["номер", "дата", "дата_показу", "рубрики", "мітка", "хвилин"];   // обов'язкові реквізити наказу
+// посилання «обговорити»: нове звернення в рубриці general із заголовком «Публікація № NNN: …» або «Наказ № NNN: …»
+const obhovoryty = (n) => `${PRYIMALNIA}/new?category=general&title=${encodeURIComponent(`Публікація № ${n.meta.номер}: ${n.title}`)}`;
+const obhovorytyAkt = (a) => `${PRYIMALNIA}/new?category=general&title=${encodeURIComponent(`Наказ № ${a.meta.номер}: ${a.title}`)}`;
+const POLIA = ["номер", "дата", "дата_показу", "рубрики", "мітка", "хвилин"];   // обов'язкові реквізити публікації
+const POLIA_AKTA = ["номер", "дата_показу"];                                   // обов'язкові реквізити офіційного наказу
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const escAttr = (s) => esc(s).replace(/"/g, "&quot;");
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
 
-// наказ: реквізити між рядками "---", далі "# Заголовок" і абзаци, розділені порожнім рядком
+// публікація чи наказ: реквізити між рядками "---", далі "# Заголовок" і абзаци, розділені порожнім рядком
 function parse(text, file) {
   const m = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!m) throw new Error(`${file}: немає реквізитів між рядками ---`);
@@ -44,22 +46,26 @@ const isMore = (p) => p === "<!-- далі -->";
 const isSrc = (p) => p.startsWith("Джерела:");
 const translatable = (paras) => paras.filter((p) => !isMore(p) && !isSrc(p));
 
-function load() {
-  const dir = path.join(ROOT, "nakazy");
+// Публікації (колонки й статті) лежать у publikatsii/, офіційні накази — у visnyk/. Тека nakazy/ лишилася
+// лише з заглушками за старими адресами, канцелярія її не читає.
+function load(teka = "publikatsii") {
+  const dir = path.join(ROOT, teka);
+  if (!fs.existsSync(dir)) return [];
   const out = [];
   for (const name of fs.readdirSync(dir).sort()) {
     if (!fs.statSync(path.join(dir, name)).isDirectory()) continue;
-    const file = `nakazy/${name}/uk.md`;
-    const n = parse(read("nakazy", name, "uk.md"), file);
-    n.dir = name; n.file = file; n.tr = {};
+    const file = `${teka}/${name}/uk.md`;
+    const n = parse(read(teka, name, "uk.md"), file);
+    n.dir = name; n.file = file; n.teka = teka; n.tr = {};
     for (const L of LANGS) {
       const p = path.join(dir, name, L + ".md");
-      if (fs.existsSync(p)) n.tr[L] = body(fs.readFileSync(p, "utf8"), `nakazy/${name}/${L}.md`);
+      if (fs.existsSync(p)) n.tr[L] = body(fs.readFileSync(p, "utf8"), `${teka}/${name}/${L}.md`);
     }
     out.push(n);
   }
   return out;
 }
+const loadAkty = () => load("visnyk");
 // Газета: короткі повідомлення стрічки «Терміново» й «Вісника» на головній сторінці застосунку (index.html).
 // Кожне лежить у hazeta/NNN-…/: stattia.html (розмітка як у застосунку), pasport.json (номер і блок), pereklad.json (рядки сімома мовами).
 const BLOKY = { terminovo: "ГАЗЕТА:ТЕРМІНОВО", visnyk: "ГАЗЕТА:ВІСНИК" };
@@ -140,7 +146,7 @@ function vydatyHazeta(file, hz, force) {
   return changed;
 }
 
-// Полиця «Лонгріди» на головній: усі накази з рубрикою kolonky, нові зліва. Картка веде на додаток (kolonka-….html),
+// Полиця «Лонгріди» на головній: усі публікації з рубрикою kolonky, нові зліва. Картка веде на додаток (kolonka-….html),
 // а якщо додатка немає, то на сам наказ у «Новинарні» (novynarnia.html#якір: сторінка показує його самого, повністю). Під заголовком перший абзац наказу.
 const LR = "ЛОНГРІДИ";
 const isKolonka = (n) => n.meta.рубрики.split(/\s+/).includes("kolonky");
@@ -184,6 +190,32 @@ function vydatyLongridy(file, nakazy, sl, force) {
   return changed;
 }
 
+// Офіційні накази: одна нумерація з № 000, без пропусків. Наказ може мати реквізити «дата» (РРРР-ММ-ДД, для порядку),
+// «раніше» (як його звали в Газеті) і «уточнює» (номер наказу, який він уточнює). Усі рядки показу мають бути в словнику.
+const aktRyadky = (a) => [a.meta.дата_показу, a.meta.раніше && `раніше ${a.meta.раніше}`, a.meta.уточнює && `уточнює № ${a.meta.уточнює}`].filter(Boolean);
+function checkAkty(akty, sl) {
+  const errs = [], warns = [];
+  let last = "";
+  akty.forEach((a, i) => {
+    for (const k of POLIA_AKTA) if (!a.meta[k]) errs.push(`${a.file}: бракує реквізиту «${k}»`);
+    const want = String(i).padStart(3, "0");
+    if (a.meta.номер !== want) errs.push(`${a.file}: номер ${a.meta.номер}, а за реєстром має бути ${want} (з № 000, без пропусків і повторів)`);
+    if (!a.dir.startsWith(want + "-")) errs.push(`${a.file}: тека має починатися з номера ${want}-`);
+    if (a.meta.дата) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(a.meta.дата)) errs.push(`${a.file}: дата у вигляді РРРР-ММ-ДД`);
+      else { if (a.meta.дата < last) errs.push(`${a.file}: дата раніша за дату попереднього наказу`); last = a.meta.дата; }
+    }
+    if (a.meta.уточнює && !(/^\d{3}$/.test(a.meta.уточнює) && a.meta.уточнює < want)) errs.push(`${a.file}: «уточнює» — номер одного з попередніх наказів`);
+    const need = translatable(a.paras).length;
+    for (const L of LANGS) {
+      const t = a.tr[L];
+      if (!t) { warns.push(`${a.file}: немає перекладу ${L}.md (сторінка покаже український текст)`); continue; }
+      if (t.paras.length !== need) errs.push(`${a.teka}/${a.dir}/${L}.md: ${t.paras.length} абзаців, а в оригіналі ${need}`);
+    }
+    for (const s of aktRyadky(a)) for (const L of LANGS) if (!(s in sl[L])) warns.push(`slovnyk/${L}.json: немає перекладу «${s}» (з ${a.file})`);
+  });
+  return { errs, warns };
+}
 const slovnyk = () => Object.fromEntries(LANGS.map((L) => [L, JSON.parse(read("slovnyk", L + ".json"))]));
 
 function check(nakazy, sl) {
@@ -200,12 +232,12 @@ function check(nakazy, sl) {
       else if (!fs.existsSync(path.join(ROOT, "dodatky", n.meta.додаток))) errs.push(`${n.file}: немає файлу dodatky/${n.meta.додаток}`);
       if (!n.meta.посилання) errs.push(`${n.file}: для додатка потрібен реквізит «посилання» (текст кнопки)`);
     }
-    if (i && n.meta.дата < nakazy[i - 1].meta.дата) errs.push(`${n.file}: дата раніша за дату попереднього наказу`);
+    if (i && n.meta.дата < nakazy[i - 1].meta.дата) errs.push(`${n.file}: дата раніша за дату попередньої публікації`);
     const need = translatable(n.paras).length;
     for (const L of LANGS) {
       const t = n.tr[L];
       if (!t) { warns.push(`${n.file}: немає перекладу ${L}.md (сторінка покаже український текст)`); continue; }
-      if (t.paras.length !== need) errs.push(`nakazy/${n.dir}/${L}.md: ${t.paras.length} абзаців, а в оригіналі ${need}`);
+      if (t.paras.length !== need) errs.push(`${n.teka}/${n.dir}/${L}.md: ${t.paras.length} абзаців, а в оригіналі ${need}`);
     }
     for (const s of [n.meta.мітка, n.meta.дата_показу, n.meta.посилання, "Обговорити в Приймальні →"].filter(Boolean))
       for (const L of LANGS) if (!(s in sl[L])) warns.push(`slovnyk/${L}.json: немає перекладу «${s}» (з ${n.file})`);
@@ -233,6 +265,16 @@ function card(n) {
   h += `<a class="obg" href="${escAttr(obhovoryty(n))}" target="_blank" rel="noopener">Обговорити в Приймальні →</a>`;
   return h + "</article>";
 }
+function aktCard(a) {
+  const m = a.meta;
+  let h = `<article class="akt" id="nakaz-${m.номер}"><div class="akt-meta"><span class="no">№ ${esc(m.номер)}</span><span>${esc(m.дата_показу)}</span>`;
+  if (m.раніше) h += `<span>${esc(`раніше ${m.раніше}`)}</span>`;
+  if (m.уточнює) h += `<a href="#nakaz-${m.уточнює}">${esc(`уточнює № ${m.уточнює}`)}</a>`;
+  h += `</div><h3>${esc(a.title)}</h3>`;
+  for (const p of a.paras) h += `<p>${inline(p)}</p>`;
+  h += `<a class="obg" href="${escAttr(obhovorytyAkt(a))}" target="_blank" rel="noopener">Обговорити в Приймальні →</a>`;
+  return h + "</article>";
+}
 function dictionary(nakazy, sl) {
   const d = {};
   for (const L of LANGS) {
@@ -250,17 +292,20 @@ function dictionary(nakazy, sl) {
 const stamp = (what) => `<!-- ${what} Згенеровано з ${REPO} (Відділ новин, департамент «Діджитал влада»). Правки робіть там, тут їх перепише наступне видання. -->`;
 const afterDoctype = (html, c) => html.replace(/^(<!DOCTYPE html>\n)/i, `$1${c}\n`);
 
-function vydaty(dir, nakazy, sl, hz = [], force = false) {
+function vydaty(dir, nakazy, sl, hz = [], force = false, akty = []) {
   let page = read("shablon", "novynarnia.html");
   const cards = [...nakazy].reverse().map(card).join("\n  ");
+  const aktyHtml = [...akty].reverse().map(aktCard).join("\n    ");
   const old = path.join(dir, "novynarnia.html");
   if (!force && fs.existsSync(old)) {
     const noObg = (a) => a.replace(/<a class="obg"[^>]*>[\s\S]*?<\/a>/g, "");
-    guard("novynarnia.html", articles(fs.readFileSync(old, "utf8")).map(noObg), [...nakazy].reverse().map(card).map(noObg), h2text);
+    const fresh = [...[...nakazy].reverse().map(card), ...[...akty].reverse().map(aktCard)].map(noObg);
+    guard("novynarnia.html", articles(fs.readFileSync(old, "utf8")).map(noObg), fresh, h2text);
   }
-  const json = JSON.stringify(dictionary(nakazy, sl)).replace(/<\//g, "<\\/");
-  if (!page.includes("<!--НАКАЗИ-->") || !page.includes("<!--СЛОВНИК-->")) throw new Error("shablon/novynarnia.html: бракує місця для наказів або словника");
-  page = page.replace("<!--НАКАЗИ-->", () => cards).replace("<!--СЛОВНИК-->", () => json);
+  const json = JSON.stringify(dictionary([...akty, ...nakazy], sl)).replace(/<\//g, "<\\/");
+  if (!page.includes("<!--НАКАЗИ-->") || !page.includes("<!--СЛОВНИК-->")) throw new Error("shablon/novynarnia.html: бракує місця для публікацій або словника");
+  if (!page.includes("<!--ОФІЦІЙНІ НАКАЗИ-->")) throw new Error("shablon/novynarnia.html: бракує місця <!--ОФІЦІЙНІ НАКАЗИ-->");
+  page = page.replace("<!--ОФІЦІЙНІ НАКАЗИ-->", () => aktyHtml).replace("<!--НАКАЗИ-->", () => cards).replace("<!--СЛОВНИК-->", () => json);
   fs.writeFileSync(path.join(dir, "novynarnia.html"), afterDoctype(page, stamp("Сторінка «Новинарня».")));
   const files = ["novynarnia.html"];
   for (const n of nakazy) if (n.meta.додаток) {
@@ -268,8 +313,8 @@ function vydaty(dir, nakazy, sl, hz = [], force = false) {
     // у додатку посилання на Приймальню дописується в кінцевий блок колонки (div class="end")
     const i = src.lastIndexOf("</div>\n</article>");
     if (i < 0) throw new Error(`dodatky/${n.meta.додаток}: немає кінцевого блоку <div class="end">…</div> перед </article>`);
-    src = src.slice(0, i) + `<br><a href="${escAttr(obhovoryty(n))}" target="_blank" rel="noopener">Обговорити наказ № ${n.meta.номер} у Приймальні громадян →</a>` + src.slice(i);
-    fs.writeFileSync(path.join(dir, n.meta.додаток), afterDoctype(src, stamp(`Додаток до наказу № ${n.meta.номер}.`)));
+    src = src.slice(0, i) + `<br><a href="${escAttr(obhovoryty(n))}" target="_blank" rel="noopener">Обговорити публікацію № ${n.meta.номер} у Приймальні громадян →</a>` + src.slice(i);
+    fs.writeFileSync(path.join(dir, n.meta.додаток), afterDoctype(src, stamp(`Додаток до публікації № ${n.meta.номер}.`)));
     files.push(n.meta.додаток);
   }
   const index = path.join(dir, "index.html");
@@ -281,16 +326,24 @@ function vydaty(dir, nakazy, sl, hz = [], force = false) {
   return files;
 }
 
-function reiestr(nakazy) {
-  let s = "# Реєстр наказів Відділу новин\n\n";
+function reiestr(nakazy, akty = []) {
+  let s = "# Реєстр Відділу новин\n\n";
   s += "Ведеться канцелярією автоматично: `node tools/zibraty.js --reiestr`. Вручну не правити.\n\n";
+  s += "## Офіційні накази\n\nОфіційні акти Мінвайбвету в одній нумерації з № 000. Нові зверху.\n\n";
+  s += "| № | Дата | Назва | Примітка | Переклади |\n|---|---|---|---|---|\n";
+  for (const a of [...akty].reverse()) {
+    const pr = [a.meta.раніше && `раніше ${a.meta.раніше}`, a.meta.уточнює && `уточнює № ${a.meta.уточнює}`].filter(Boolean).join("; ");
+    s += `| ${a.meta.номер} | ${a.meta.дата_показу} | [${a.title.replace(/\|/g, "\\|")}](visnyk/${a.dir}/uk.md) | ${pr.replace(/\|/g, "\\|")} | ${LANGS.filter((L) => a.tr[L]).length}/${LANGS.length} |\n`;
+  }
+  s += `\nУсього офіційних наказів: ${akty.length}.\n\n`;
+  s += "## Публікації\n\nКолонки й статті «Новинарні». Нові зверху.\n\n";
   s += "| № | Дата | Назва | Рубрики | Вид | Переклади |\n|---|---|---|---|---|---|\n";
   for (const n of [...nakazy].reverse()) {
     const kind = n.meta.додаток ? `додаток [${n.meta.додаток}](dodatky/${n.meta.додаток})` : "повний текст";
     const tr = LANGS.filter((L) => n.tr[L]).length;
-    s += `| ${n.meta.номер} | ${n.meta.дата} | [${n.title.replace(/\|/g, "\\|")}](nakazy/${n.dir}/uk.md) | ${n.meta.рубрики} | ${kind} | ${tr}/${LANGS.length} |\n`;
+    s += `| ${n.meta.номер} | ${n.meta.дата} | [${n.title.replace(/\|/g, "\\|")}](publikatsii/${n.dir}/uk.md) | ${n.meta.рубрики} | ${kind} | ${tr}/${LANGS.length} |\n`;
   }
-  s += `\nУсього наказів: ${nakazy.length}.\n`;
+  s += `\nУсього публікацій: ${nakazy.length}.\n`;
   return s;
 }
 function reiestrHazeta(hz) {
@@ -304,26 +357,26 @@ function reiestrHazeta(hz) {
 
 function main() {
   const args = process.argv.slice(2);
-  const nakazy = load(), sl = slovnyk(), hz = loadHazeta(), force = args.includes("--syloiu");
-  const c1 = check(nakazy, sl), c2 = checkHazeta(hz);
-  const errs = [...c1.errs, ...c2.errs], warns = [...c1.warns, ...c2.warns];
+  const nakazy = load(), akty = loadAkty(), sl = slovnyk(), hz = loadHazeta(), force = args.includes("--syloiu");
+  const c1 = check(nakazy, sl), c2 = checkHazeta(hz), c3 = checkAkty(akty, sl);
+  const errs = [...c3.errs, ...c1.errs, ...c2.errs], warns = [...c3.warns, ...c1.warns, ...c2.warns];
   for (const w of warns) console.warn("увага: " + w);
   if (errs.length) { for (const e of errs) console.error("помилка: " + e); process.exit(1); }
   if (args[0] === "--vydaty") {
     const dir = path.resolve(args[1] || "vydannia");
     fs.mkdirSync(dir, { recursive: true });
-    console.log("видано:", vydaty(dir, nakazy, sl, hz, force).join(", "));
+    console.log("видано:", vydaty(dir, nakazy, sl, hz, force, akty).join(", "));
   } else if (args[0] === "--reiestr") {
-    fs.writeFileSync(path.join(ROOT, "REIESTR.md"), reiestr(nakazy) + reiestrHazeta(hz));
-    console.log("реєстр оновлено:", nakazy.length, "наказів");
+    fs.writeFileSync(path.join(ROOT, "REIESTR.md"), reiestr(nakazy, akty) + reiestrHazeta(hz));
+    console.log(`реєстр оновлено: ${akty.length} офіційних наказів, ${nakazy.length} публікацій`);
   } else if (args[0] === "--perevirka") {
     const p = path.join(ROOT, "REIESTR.md");
-    if (!fs.existsSync(p) || fs.readFileSync(p, "utf8") !== reiestr(nakazy) + reiestrHazeta(hz)) {
+    if (!fs.existsSync(p) || fs.readFileSync(p, "utf8") !== reiestr(nakazy, akty) + reiestrHazeta(hz)) {
       console.error("помилка: REIESTR.md застарів, запустіть node tools/zibraty.js --reiestr"); process.exit(1);
     }
     const tmp = fs.mkdtempSync(path.join(require("os").tmpdir(), "vydannia-"));
-    vydaty(tmp, nakazy, sl);
-    console.log(`перевірку пройдено: ${nakazy.length} наказів, ${hz.length} повідомлень Газети, ${warns.length} зауважень`);
+    vydaty(tmp, nakazy, sl, [], false, akty);
+    console.log(`перевірку пройдено: ${akty.length} офіційних наказів, ${nakazy.length} публікацій, ${hz.length} повідомлень Газети, ${warns.length} зауважень`);
   } else {
     console.log("node tools/zibraty.js --vydaty <тека> [--syloiu] | --reiestr | --perevirka"); process.exit(2);
   }
