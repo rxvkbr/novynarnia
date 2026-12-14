@@ -55,6 +55,23 @@ html[lang="zh"] h1,html[lang="ar"] h1,html[lang="zh"] .nw h2,html[lang="ar"] .nw
 .tema button:focus-visible,.rubryky button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .rubryky{margin-bottom:22px}
 .nw[hidden]{display:none}
+/* official orders: the ministry's own acts, one numbering from № 000; under «Усі» the three newest, the chip shows them all */
+.akty{border:1px solid var(--amber);border-radius:18px;padding:16px 18px 14px;margin:0 0 26px;background:linear-gradient(var(--panel),var(--bg))}
+.akty h2,.pub-h{font:400 clamp(24px,6vw,32px)/1.15 "Yeseva One",Georgia,serif;margin:0 0 4px;color:var(--amber)}
+.pub-h{margin:0 0 14px;color:var(--ivory)}
+.akty-lead{margin:0 0 12px;color:var(--dim);font-size:15.5px}
+.akt{border-top:1px solid var(--edge);padding:12px 0 10px}
+.akt-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font:12px "PT Mono",ui-monospace,monospace;color:var(--dim);letter-spacing:.04em;margin:0 0 4px}
+.akt-meta .no{color:var(--amber);font-weight:700;letter-spacing:.1em}
+.akt-meta a{color:var(--coral)}
+.akt h3{font:400 clamp(19px,4.6vw,23px)/1.25 "Yeseva One",Georgia,serif;margin:2px 0 6px;text-wrap:balance}
+.akt p{margin:0 0 .6em;font-size:17px}
+.akt .obg{font:11.5px "PT Mono",monospace;letter-spacing:.06em;color:var(--dim);text-decoration:none;border-bottom:1px dashed var(--edge)}
+.akty:not(.vsi-akty) .akt:nth-of-type(n+4){display:none}
+.akty.vsi-akty .akty-vsi{display:none}
+.akty-vsi{font:12.5px "PT Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ivory);background:none;border:0;border-bottom:2px solid var(--coral);padding:0 0 1px;margin:8px 0 2px;cursor:pointer}
+.akty[hidden],.pub-h[hidden]{display:none}
+html[lang="zh"] .akty h2,html[lang="ar"] .akty h2,html[lang="zh"] .pub-h,html[lang="ar"] .pub-h,html[lang="zh"] .akt h3,html[lang="ar"] .akt h3{font-family:inherit;font-weight:900}
 /* one publication: novynarnia.html#якір opens that article alone, in full, like its own page */
 .vsi{display:none;margin:4px 0 0;font:12.5px "PT Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
 .vsi a{color:var(--ivory);text-decoration:none;border-bottom:2px solid var(--coral);padding-bottom:1px}
@@ -74,7 +91,11 @@ html.odna .nw.odna-ta h2{font-size:clamp(28px,7vw,40px)}
   <p class="lead">Довгі тексти редакції в одному місці: колонки й статті з джерелами. Нові зверху.</p>
   <p class="pryim"><a href="https://github.com/rxvkbr/novynarnia/discussions" target="_blank" rel="noopener">Приймальня громадян Мінвайбвету: запропонуйте тему, заперечте наказ або виправте помилку →</a></p>
   <div class="tema" role="group" aria-label="Тема сторінки"><span class="tema-l">Тема:</span><button type="button" data-tema="okop" aria-pressed="true"><span aria-hidden="true">🩷 </span>Рожевий окоп</button><button type="button" data-tema="yanhol" aria-pressed="false"><span aria-hidden="true">💛💙 </span>Жовто-блакитний янгол з неба</button></div>
-  <nav class="rubryky" aria-label="Рубрики"><button type="button" data-r="" aria-pressed="true">Усі</button><button type="button" data-r="suspilstvo" aria-pressed="false">Суспільство</button><button type="button" data-r="kultura" aria-pressed="false">Культура</button><button type="button" data-r="tekhnolohii" aria-pressed="false">Технології й ШІ</button><button type="button" data-r="osvita" aria-pressed="false">Освіта</button><button type="button" data-r="pravopys" aria-pressed="false">Правопис</button><button type="button" data-r="rozsliduvannia" aria-pressed="false">Розслідування</button><button type="button" data-r="kolonky" aria-pressed="false">Колонки</button><button type="button" data-r="onovlennia" aria-pressed="false">Оновлення Вайбкету</button></nav>
+  <nav class="rubryky" aria-label="Рубрики"><button type="button" data-r="" aria-pressed="true">Усі</button><button type="button" data-r="nakazy" aria-pressed="false">Офіційні накази</button><button type="button" data-r="suspilstvo" aria-pressed="false">Суспільство</button><button type="button" data-r="kultura" aria-pressed="false">Культура</button><button type="button" data-r="tekhnolohii" aria-pressed="false">Технології й ШІ</button><button type="button" data-r="osvita" aria-pressed="false">Освіта</button><button type="button" data-r="pravopys" aria-pressed="false">Правопис</button><button type="button" data-r="rozsliduvannia" aria-pressed="false">Розслідування</button><button type="button" data-r="kolonky" aria-pressed="false">Колонки</button><button type="button" data-r="statti" aria-pressed="false">Статті</button><button type="button" data-r="onovlennia" aria-pressed="false">Оновлення Вайбкету</button></nav>
+  <section class="akty" id="nakazy" aria-labelledby="akty-h"><h2 id="akty-h">Офіційні накази</h2><p class="akty-lead">Офіційні акти Мінвайбвету в одній нумерації з № 000. Нові зверху.</p>
+    <!--ОФІЦІЙНІ НАКАЗИ-->
+    <button type="button" class="akty-vsi">Усі офіційні накази →</button></section>
+  <h2 class="pub-h">Публікації</h2>
   <!--НАКАЗИ-->
   <p class="vsi"><a href="novynarnia.html" id="vsi">Уся Новинарня →</a></p>
 </main>
@@ -87,17 +108,27 @@ html.odna .nw.odna-ta h2{font-size:clamp(28px,7vw,40px)}
   set(root.getAttribute("data-tema")==="yanhol"?"yanhol":"okop");
   [].forEach.call(bs,function(b){b.addEventListener("click",function(){set(b.getAttribute("data-tema"),true);});});
 })();
-/* sections: a card carries data-rubryky="kolonky suspilstvo"; a section with no cards yet keeps its button hidden; #r=kolonky opens a section */
-(function(){var nav=document.querySelector(".rubryky"),cards=document.querySelectorAll("main .nw"),bs=nav.querySelectorAll("button");
-  function has(c,r){return !r||(" "+(c.getAttribute("data-rubryky")||"")+" ").indexOf(" "+r+" ")>=0;}
-  [].forEach.call(bs,function(b){var r=b.getAttribute("data-r");if(r&&![].some.call(cards,function(c){return has(c,r);}))b.hidden=true;});
+/* sections: a card carries data-rubryky="kolonky suspilstvo"; a section with no cards yet keeps its button hidden; #r=kolonky opens a section.
+   «Офіційні накази» (nakazy) shows the ministry's acts alone; «Статті» (statti) is every publication that is not a column */
+(function(){var nav=document.querySelector(".rubryky"),cards=document.querySelectorAll("main .nw"),bs=nav.querySelectorAll("button"),
+    akty=document.querySelector(".akty"),pubH=document.querySelector(".pub-h"),nAkt=akty?akty.querySelectorAll(".akt").length:0;
+  function tag(c,r){return (" "+(c.getAttribute("data-rubryky")||"")+" ").indexOf(" "+r+" ")>=0;}
+  function has(c,r){return r==="nakazy"?false:r==="statti"?!tag(c,"kolonky"):(!r||tag(c,r));}
+  [].forEach.call(bs,function(b){var r=b.getAttribute("data-r");if(r==="nakazy"?!nAkt:(r&&![].some.call(cards,function(c){return has(c,r);})))b.hidden=true;});
   function show(r,push){[].forEach.call(bs,function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-r")===r));});
     [].forEach.call(cards,function(c){c.hidden=!has(c,r);});
+    if(akty){akty.hidden=!nAkt||(r!==""&&r!=="nakazy");akty.classList.toggle("vsi-akty",r==="nakazy"||nAkt<=3);}
+    if(pubH)pubH.hidden=r==="nakazy";
     if(push)try{history.replaceState(null,"",r?"#r="+r:location.pathname+location.search)}catch(e){}}
+  if(akty)akty.querySelector(".akty-vsi").addEventListener("click",function(){show("nakazy",true);akty.scrollIntoView({block:"start"});});
   var m=/^#r=([a-z]+)$/.exec(location.hash),r0=m?m[1]:"";
   if(r0&&!nav.querySelector('button[data-r="'+r0+'"]:not([hidden])'))r0="";
   show(r0);
   [].forEach.call(bs,function(b){b.addEventListener("click",function(){show(b.getAttribute("data-r"),true);});});
+  /* #nakaz-006 (a link from another order or from outside) opens all orders and scrolls to that one */
+  function toAkt(){var m=/^#(nakaz-\d{3})$/.exec(location.hash),a=m&&document.getElementById(m[1]);
+    if(a&&akty&&akty.contains(a)){show("nakazy");a.scrollIntoView({block:"start"});}}
+  toAkt();addEventListener("hashchange",toAkt);
 })();
 /* one publication: a link to novynarnia.html#якір (the «Лонгріди» shelf, the paper) opens that article alone and in full;
    «Уся Новинарня» shows the whole list again, and «← назад» still goes where the reader came from */
