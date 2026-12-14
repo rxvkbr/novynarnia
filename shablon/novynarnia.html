@@ -55,6 +55,13 @@ html[lang="zh"] h1,html[lang="ar"] h1,html[lang="zh"] .nw h2,html[lang="ar"] .nw
 .tema button:focus-visible,.rubryky button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .rubryky{margin-bottom:22px}
 .nw[hidden]{display:none}
+/* one publication: novynarnia.html#якір opens that article alone, in full, like its own page */
+.vsi{display:none;margin:4px 0 0;font:12.5px "PT Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.vsi a{color:var(--ivory);text-decoration:none;border-bottom:2px solid var(--coral);padding-bottom:1px}
+html.odna main>*{display:none}
+html.odna main>.nw.odna-ta{display:block;margin-top:6px}
+html.odna main>.vsi{display:block}
+html.odna .nw.odna-ta h2{font-size:clamp(28px,7vw,40px)}
 </style>
 <script src="vendor/dosiah.js" defer></script>
 </head>
@@ -69,6 +76,7 @@ html[lang="zh"] h1,html[lang="ar"] h1,html[lang="zh"] .nw h2,html[lang="ar"] .nw
   <div class="tema" role="group" aria-label="Тема сторінки"><span class="tema-l">Тема:</span><button type="button" data-tema="okop" aria-pressed="true"><span aria-hidden="true">🩷 </span>Рожевий окоп</button><button type="button" data-tema="yanhol" aria-pressed="false"><span aria-hidden="true">💛💙 </span>Жовто-блакитний янгол з неба</button></div>
   <nav class="rubryky" aria-label="Рубрики"><button type="button" data-r="" aria-pressed="true">Усі</button><button type="button" data-r="suspilstvo" aria-pressed="false">Суспільство</button><button type="button" data-r="kultura" aria-pressed="false">Культура</button><button type="button" data-r="tekhnolohii" aria-pressed="false">Технології й ШІ</button><button type="button" data-r="osvita" aria-pressed="false">Освіта</button><button type="button" data-r="pravopys" aria-pressed="false">Правопис</button><button type="button" data-r="rozsliduvannia" aria-pressed="false">Розслідування</button><button type="button" data-r="kolonky" aria-pressed="false">Колонки</button><button type="button" data-r="onovlennia" aria-pressed="false">Оновлення Вайбкету</button></nav>
   <!--НАКАЗИ-->
+  <p class="vsi"><a href="novynarnia.html" id="vsi">Уся Новинарня →</a></p>
 </main>
 <script>
 /* theme: «Рожевий окоп» by default, «Жовто-блакитний янгол з неба» on request; the choice is kept on this device */
@@ -90,6 +98,20 @@ html[lang="zh"] h1,html[lang="ar"] h1,html[lang="zh"] .nw h2,html[lang="ar"] .nw
   if(r0&&!nav.querySelector('button[data-r="'+r0+'"]:not([hidden])'))r0="";
   show(r0);
   [].forEach.call(bs,function(b){b.addEventListener("click",function(){show(b.getAttribute("data-r"),true);});});
+})();
+/* one publication: a link to novynarnia.html#якір (the «Лонгріди» shelf, the paper) opens that article alone and in full;
+   «Уся Новинарня» shows the whole list again, and «← назад» still goes where the reader came from */
+(function(){var root=document.documentElement,cur=null;
+  function one(){var id=decodeURIComponent((location.hash||"").slice(1)),a=null;
+    if(id&&!/^r=/.test(id)){a=document.getElementById(id);if(a&&!(a.classList.contains("nw")&&a.parentNode===document.querySelector("main")))a=null;}
+    if(cur)cur.classList.remove("odna-ta");cur=a;
+    if(!a){root.classList.remove("odna");return;}
+    a.hidden=false;a.classList.add("odna-ta");root.classList.add("odna");
+    var d=a.querySelector("details");if(d)d.open=true;
+    scrollTo(0,0);}
+  one();addEventListener("hashchange",one);
+  document.getElementById("vsi").addEventListener("click",function(ev){ev.preventDefault();
+    try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}one();scrollTo(0,0);});
 })();
 /* back: to where the reader came from (the shelf in the paper or «Ще»), otherwise to «Ще» */
 document.getElementById("back").addEventListener("click",function(ev){
