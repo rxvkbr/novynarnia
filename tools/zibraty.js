@@ -141,7 +141,7 @@ function vydatyHazeta(file, hz, force) {
 }
 
 // Полиця «Лонгріди» на головній: усі накази з рубрикою kolonky, нові зліва. Картка веде на додаток (kolonka-….html),
-// а якщо додатка немає, то на сам наказ у «Новинарні» (novynarnia.html#якір). Під заголовком перший абзац наказу.
+// а якщо додатка немає, то на сам наказ у «Новинарні» (novynarnia.html#якір: сторінка показує його самого, повністю). Під заголовком перший абзац наказу.
 const LR = "ЛОНГРІДИ";
 const isKolonka = (n) => n.meta.рубрики.split(/\s+/).includes("kolonky");
 const lrHref = (n) => n.meta.додаток || (n.meta.якір ? `novynarnia.html#${n.meta.якір}` : "novynarnia.html");
