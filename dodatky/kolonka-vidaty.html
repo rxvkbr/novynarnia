@@ -2,6 +2,8 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+<script src="vendor/tema.js"></script>
+<script src="vendor/nazad.js" defer></script>
 <script src="vendor/huchnist.js"></script><script src="vendor/taptic.js"></script><script src="vendor/legion.js" defer></script>
 <script src="vendor/hvylyna.js"></script>
 <script src="vendor/vkladky.js" defer></script>
@@ -21,36 +23,36 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ivory);font:19px/1.75 "PT Serif",Georgia,serif}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:3px 3px}
 .progress{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--amber),var(--coral));z-index:10}
-.back{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(var(--bg) 70%,#1a100b00)}
+.back{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(var(--bg) 70%,transparent)}
 .back a,.back span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--edge);background:var(--panel);border-radius:999px;padding:8px 15px;color:var(--ivory);text-decoration:none;font:13px "PT Mono",ui-monospace,Menlo,monospace}
 .back span{color:var(--dim)}
-article{max-width:680px;margin:0 auto;padding:24px 20px calc(80px + env(safe-area-inset-bottom))}
+article{max-width:680px;margin:0 auto;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
 .kicker{font:12px "PT Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
 h1{font:400 clamp(32px,7vw,50px)/1.08 "Yeseva One",Georgia,serif;margin:14px 0 18px;text-wrap:balance}
-.lead{font-size:22px;line-height:1.55;color:#fff3d6;font-style:italic;margin:0 0 22px}
+.lead{font-size:22px;line-height:1.55;color:var(--lead,#fff3d6);font-style:italic;margin:0 0 22px}
 .byline{display:flex;flex-wrap:wrap;gap:6px 16px;font:12.5px "PT Mono",monospace;color:var(--dim);letter-spacing:.04em;padding:14px 0;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);margin-bottom:34px}
 h2{font:400 26px/1.2 "Yeseva One",Georgia,serif;color:var(--amber);margin:52px 0 14px}
 h2 small{display:block;font:12px "PT Mono",monospace;letter-spacing:.16em;color:var(--dim);margin-bottom:6px}
 p{margin:0 0 1.1em}
 .drop::first-letter{float:left;font:400 4.1em/.85 "Yeseva One",Georgia,serif;color:var(--coral);padding:.06em .1em 0 0}
-blockquote{margin:30px 0;padding:6px 0 6px 22px;border-left:3px solid var(--coral);font-size:22px;line-height:1.5;color:#fff3d6;font-style:italic}
+blockquote{margin:30px 0;padding:6px 0 6px 22px;border-left:3px solid var(--coral);font-size:22px;line-height:1.5;color:var(--lead,#fff3d6);font-style:italic}
 .aside{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:20px 22px;margin:30px 0;font-size:17px;line-height:1.6}
 .aside b{color:var(--amber)}
 ol.rules{counter-reset:r;list-style:none;padding:0;margin:20px 0 26px}
 ol.rules li{counter-increment:r;position:relative;padding:0 0 14px 52px}
-ol.rules li::before{content:counter(r);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--amber);color:#1a100b;font:700 17px "PT Mono",monospace}
+ol.rules li::before{content:counter(r);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--amber);color:var(--ink,#1a100b);font:700 17px "PT Mono",monospace}
 .sep{text-align:center;color:var(--dim);letter-spacing:.8em;margin:40px 0}
 .end{margin-top:46px;padding-top:20px;border-top:1px solid var(--edge);font:13px/1.6 "PT Mono",monospace;color:var(--dim)}
 .end a{color:var(--amber)}
 a{color:var(--amber)}
-::selection{background:var(--coral);color:#1a100b}
+::selection{background:var(--coral);color:var(--ink,#1a100b)}
 @media (max-width:560px){body{font-size:18px}.lead{font-size:20px}blockquote{font-size:20px}}
 </style>
 <script src="vendor/dosiah.js" defer></script>
 </head>
 <body>
 <div class="progress" id="pr"></div>
-<div class="back"><a href="index.html#gazeta" id="back">← до газети</a><span id="left">9 хв</span></div>
+<div class="back"><a href="novynarnia.html" id="back">← назад</a><span id="left">9 хв</span></div>
 <article>
   <div class="kicker">Колонка-відповідь · Вайб і велике село</div>
   <h1>Відати чи діяти разом: суперечка з Арендт о п'ятій ранку</h1>

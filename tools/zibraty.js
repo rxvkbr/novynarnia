@@ -2,6 +2,7 @@
 // Канцелярія Відділу новин: збирає видання «Новинарні» з наказів.
 //   node tools/zibraty.js --vydaty <тека>   — записати novynarnia.html і додатки (kolonka-*.html) у теку, наприклад у корінь minvaibvet;
 //                                            якщо в теці є index.html з місцями для Газети, оновити й стрічку Газети в ньому
+//                                            і полицю «Лонгріди» (колонки, рубрика kolonky), якщо в ньому є місце <!--ЛОНГРІДИ-->
 //   node tools/zibraty.js --reiestr         — переписати REIESTR.md з наказів
 //   node tools/zibraty.js --perevirka       — перевірити накази, переклади й реєстр; вийти з помилкою, якщо щось не так
 // Без залежностей: тільки Node 18+.
@@ -139,6 +140,50 @@ function vydatyHazeta(file, hz, force) {
   return changed;
 }
 
+// Полиця «Лонгріди» на головній: усі накази з рубрикою kolonky, нові зліва. Картка веде на додаток (kolonka-….html),
+// а якщо додатка немає, то на сам наказ у «Новинарні» (novynarnia.html#якір: сторінка показує його самого, повністю). Під заголовком перший абзац наказу.
+const LR = "ЛОНГРІДИ";
+const isKolonka = (n) => n.meta.рубрики.split(/\s+/).includes("kolonky");
+const lrHref = (n) => n.meta.додаток || (n.meta.якір ? `novynarnia.html#${n.meta.якір}` : "novynarnia.html");
+const lrGo = (n) => n.meta.посилання || "Читати колонку →";
+const lrFirst = (n) => translatable(n.paras)[0] || "";
+function lrCard(n) {
+  const href = escAttr(lrHref(n));
+  return `<article class="lr"><span class="tag">Колонка</span><h3><a href="${href}">${esc(n.title)}</a></h3><p>${esc(plain(lrFirst(n)))}</p><a class="lr-go mono" href="${href}">${esc(lrGo(n))}</a></article>`;
+}
+function vydatyLongridy(file, nakazy, sl, force) {
+  let page = fs.readFileSync(file, "utf8");
+  const re = new RegExp(`(<!--${LR}-->)([\\s\\S]*?)(\\n([ \\t]*)<!--/${LR}-->)`);
+  const m = page.match(re);
+  if (!m) return false;                                // у застосунку ще немає місця для полиці: нічого не робимо
+  const kol = nakazy.filter(isKolonka).reverse();
+  const fresh = kol.map(lrCard);
+  if (!force) guard(`index.html, ${LR}`, articles(m[2]), fresh, h2text);
+  let changed = false;
+  const body = fresh.map((a) => "\n" + m[4] + a).join("");
+  if (body !== m[2]) { page = page.replace(re, (all, a, b, c) => a + body + c); changed = true; }
+  // лічильник біля заголовка полиці
+  page = page.replace(/(<span class="lr-n[^"]*"[^>]*>)(\d+)(<\/span>)/, (all, a, n, c) => { if (n !== String(kol.length)) changed = true; return a + kol.length + c; });
+  // словник: дописати рядки полиці, яких ще немає; наявні переклади не чіпати
+  const open = '<script type="application/json" id="i18n">', i = page.indexOf(open), j = page.indexOf("</script>", i);
+  if (i < 0) throw new Error("index.html: немає словника i18n");
+  const d = JSON.parse(page.slice(i + open.length, j));
+  let added = 0;
+  for (const L of LANGS) {
+    d[L] = d[L] || {};
+    const put = (k, v) => { if (k && v && !(k in d[L])) { d[L][k] = v; added++; } };
+    for (const n of kol) {
+      const t = n.tr[L];
+      if (t) { put(n.title, t.title); put(plain(lrFirst(n)), plain(translatable(t.paras)[0] || "")); }
+      put(lrGo(n), sl[L][lrGo(n)]);
+    }
+    put("Колонка", sl[L]["Колонка"]);
+  }
+  if (added) { page = page.slice(0, i + open.length) + JSON.stringify(d).replace(/<\//g, "<\\/") + page.slice(j); changed = true; }
+  if (changed) fs.writeFileSync(file, page);
+  return changed;
+}
+
 const slovnyk = () => Object.fromEntries(LANGS.map((L) => [L, JSON.parse(read("slovnyk", L + ".json"))]));
 
 function check(nakazy, sl) {
@@ -228,7 +273,11 @@ function vydaty(dir, nakazy, sl, hz = [], force = false) {
     files.push(n.meta.додаток);
   }
   const index = path.join(dir, "index.html");
-  if (hz.length && fs.existsSync(index) && vydatyHazeta(index, hz, force)) files.push("index.html");
+  if (fs.existsSync(index)) {
+    const h = hz.length ? vydatyHazeta(index, hz, force) : false;
+    const l = vydatyLongridy(index, nakazy, sl, force);
+    if (h || l) files.push("index.html");
+  }
   return files;
 }
 
